@@ -17,7 +17,7 @@ Ava terminalis kuvatud kohalik aadress.
 
 Uuri kõigepealt rakenduse failistruktuuri ja komponentide omavahelisi seoseid. Seejärel leia ja paranda vead.
 
-### 1. Kursusekaart - Vale oli title ja duration muutuja COurseCard.jsx. oli siis  <p className="title">{name(aga peab olema title)}</p>, ja siis selle järgi tegin <p className="duration">{duration}</p> .CourseListis oli pandud CourseName={course.title} aga pidi olema title={course.title}.
+### 1. Kursusekaart - Vale oli title ja duration muutuja COurseCard.jsx. oli siis  <p className="title">{name(aga peab olema title)}</p>, ja siis selle järgi tegin <p className="duration">{duration}</p> .CourseListis oli pandud CourseName={course.title} aga pidi olema title={course.title}. ehk propide nimed ei vastanud courselisti omadele.
 
 - Kursusekaart peab kuvama kursuse nimetuse, kategooria, kestuse ja taseme.
 - Leia, miks osa kursuse andmeid ei ilmu õigesti.
