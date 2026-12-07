@@ -17,18 +17,18 @@ Ava terminalis kuvatud kohalik aadress.
 
 Uuri kõigepealt rakenduse failistruktuuri ja komponentide omavahelisi seoseid. Seejärel leia ja paranda vead.
 
-### 1. Kursusekaart
+### 1. Kursusekaart - Vale oli title ja duration muutuja COurseCard.jsx. oli siis  <p className="title">{name(aga peab olema title)}</p>, ja siis selle järgi tegin <p className="duration">{duration}</p> .CourseListis oli pandud CourseName={course.title} aga pidi olema title={course.title}.
 
 - Kursusekaart peab kuvama kursuse nimetuse, kategooria, kestuse ja taseme.
 - Leia, miks osa kursuse andmeid ei ilmu õigesti.
 
-### 2. Filtreerimine
+### 2. Filtreerimine - oli event => setChange aga peab ole setSearch
 
 - Otsinguväli peab filtreerima kursusi nime järgi.
 - Kategooria valimine peab filtreerima kursusi kategooria järgi.
 - Otsing ja kategooriafilter peavad töötama samaaegselt.
 
-### 3. Lemmikud
+### 3. Lemmikud - oli filtreerimine vaja teha (favorites.includes(course.id)). Siis importida useContext, FavoriteContext. Siis defineerida const { favorites } = useContext(FavoritesContext). exportimises return <FavoritesProvider><AppContent /></FavoritesProvider>; ja teha oli vaja function AppContent ja seal sees olid kõik constid.
 
 - Päises kuvatav lemmikute arv peab vastama kursusekaartidel valitud lemmikutele.
 - Kursusekaardil lemmikuks märkimine ja eemaldamine peab muutma sama ühist lemmikute nimekirja.
