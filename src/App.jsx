@@ -1,10 +1,15 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import Header from "./components/Header";
 import CourseList from "./components/CourseList";
-import { FavoritesProvider } from "./context/FavoritesContext";
+import { FavoritesContext, FavoritesProvider } from "./context/FavoritesContext";
 import { courses } from "./data";
 
 export default function App() {
+  return <FavoritesProvider><AppContent /></FavoritesProvider>;
+}
+
+function AppContent() {
+  const { favorites } = useContext(FavoritesContext);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("Kõik");
   const [showFavorites, setShowFavorites] = useState(false);
@@ -16,7 +21,7 @@ export default function App() {
   });
 
   return <div className="app">
-    <FavoritesProvider><Header /></FavoritesProvider>
+    <Header />
     <main className="main">
       <section className="intro">
         <p className="eyebrow">ÕPIKESKUSE KOOLITUSED</p>
@@ -25,7 +30,8 @@ export default function App() {
       </section>
       <section className="controls">
         <input type="search" placeholder="Otsi kursuse nime järgi..." value={search}
-          onChange={event => setCategory(event.target.value)} />
+          onChange={event => setSearch(event.target.value)} />
+          
         <select value={category} onChange={event => setCategory(event.target.value)}>
           <option>Kõik</option><option>Programmeerimine</option><option>Andmeanalüüs</option><option>Veebiarendus</option>
         </select>
@@ -34,7 +40,7 @@ export default function App() {
           {showFavorites ? "Kõik kursused" : "Ainult lemmikud"}
         </button>
       </section>
-      <CourseList courses={showFavorites ? visibleCourses.filter(course => false) : visibleCourses} />
+      <CourseList courses={showFavorites ? visibleCourses.filter(course => favorites.includes(course.id)) : visibleCourses} />
     </main>
     <footer className="footer">ÕPIKESKUS · Koolituste kataloogi õppematerjal</footer>
   </div>;
