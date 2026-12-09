@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import Header from "./components/Header";
 import CourseList from "./components/CourseList";
 import { FavoritesContext, FavoritesProvider } from "./context/FavoritesContext";
@@ -13,6 +13,7 @@ function AppContent() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("Kõik");
   const [showFavorites, setShowFavorites] = useState(false);
+  const latestSearchRef = useRef("");
 
   const visibleCourses = courses.filter(course => {
     const matchesSearch = course.title.toLowerCase().includes(search.toLowerCase());
@@ -30,9 +31,15 @@ function AppContent() {
       </section>
       <section className="controls">
         <input type="search" placeholder="Otsi kursuse nime järgi..." value={search}
-          onChange={event => setSearch(event.target.value)} />
+          onChange={event => {
+            latestSearchRef.current = event.target.value;
+            setSearch(latestSearchRef.current);
+          }} />
           
-        <select value={category} onChange={event => setCategory(event.target.value)}>
+        <select value={category} onChange={event => {
+          setCategory(event.target.value);
+          setSearch(latestSearchRef.current);
+        }}>
           <option>Kõik</option><option>Programmeerimine</option><option>Andmeanalüüs</option><option>Veebiarendus</option>
         </select>
         <button className={showFavorites ? "filter-button selected" : "filter-button"}
